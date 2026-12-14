@@ -1,0 +1,30 @@
+<h1 class="h3 mb-4">Dashboard de Equipamentos</h1>
+
+<div class="row">
+  <div class="col-md-6 mb-4">
+    <div class="card h-100">
+      <div class="card-header"><strong>Resumo Geral</strong></div>
+      <div class="card-body">
+        <p class="mb-2"><strong>Quantidade total de equipamentos:</strong> {{total}}</p>
+        <p class="mb-2"><strong>Equipamentos indisponíveis (quantidade = 0):</strong> {{indisponiveis}}</p>
+        <p class="mb-2"><strong>Equipamentos com baixa disponibilidade (quantidade entre 1 e 2):</strong> {{baixaDisponibilidade}}</p>
+        <p class="mb-0"><strong>Equipamentos com quantidade disponível &gt;= 3:</strong> {{disponiveis3ouMais}}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6 mb-4">
+    <div class="card h-100">
+      <div class="card-header"><strong>Quantidade por Categoria</strong></div>
+      <div class="card-body">
+        <p class="mb-2"><strong>AUDIO:</strong> {{totalAudio}}</p>
+        <p class="mb-2"><strong>VIDEO:</strong> {{totalVideo}}</p>
+        <p class="mb-0"><strong>INFORMATICA:</strong> {{totalInformatica}}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mt-2">
+  <a href="/" class="btn btn-secondary">Voltar à tela principal</a>
+</div>

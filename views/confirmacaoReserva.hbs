@@ -1,0 +1,19 @@
+<h1 class="h3 mb-4">Confirmação da Reserva</h1>
+
+<div class="alert alert-success">Reserva realizada com sucesso!</div>
+
+<div class="card">
+  <div class="card-body">
+    <p class="mb-2"><strong>Participante:</strong> {{participante.nome}}</p>
+    <p class="mb-2"><strong>Equipamento:</strong> {{equipamento.nome}}</p>
+    <p class="mb-2"><strong>Espaço:</strong> {{espaco.nome}}</p>
+    <p class="mb-2"><strong>Data de uso:</strong> {{formatarData reserva.data_uso}}</p>
+    <p class="mb-2"><strong>Período:</strong> {{reserva.periodo}}</p>
+    <p class="mb-2"><strong>Quantidade:</strong> {{reserva.quantidade}}</p>
+    <p class="mb-0"><strong>Status:</strong> {{reserva.status}}</p>
+  </div>
+</div>
+
+<div class="mt-4">
+  <a href="/" class="btn btn-primary">Voltar à tela principal</a>
+</div>

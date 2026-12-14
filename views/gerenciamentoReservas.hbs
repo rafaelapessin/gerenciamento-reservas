@@ -1,0 +1,79 @@
+<h1 class="h3 mb-4">Gerenciamento de Reservas</h1>
+
+{{#if reservas.length}}
+  <div class="table-responsive">
+    <table class="table table-bordered table-striped align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>Data de criação</th>
+          <th>Participante</th>
+          <th>Espaço</th>
+          <th>Equipamento</th>
+          <th>Data de uso</th>
+          <th>Período</th>
+          <th>Qtd.</th>
+          <th>Status</th>
+          <th>Última atualização</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each reservas}}
+          <tr>
+            <td>{{formatarData this.criado_em}}</td>
+            <td>{{this.participanteNome}}</td>
+            <td>{{this.espacoNome}}</td>
+            <td>{{this.equipamentoNome}}</td>
+            <td>{{formatarData this.data_uso}}</td>
+            <td>{{this.periodo}}</td>
+            <td>{{this.quantidade}}</td>
+            <td>{{this.status}}</td>
+            <td>{{formatarData this.atualizado_em}}</td>
+            <td>
+              <div class="d-flex flex-column gap-1">
+                <form action="/reserva/{{this.id}}/status" method="POST" class="m-0">
+                  <input type="hidden" name="status" value="PENDENTE">
+                  <button type="submit" class="btn btn-warning btn-sm w-100">PENDENTE</button>
+                </form>
+                <form action="/reserva/{{this.id}}/status" method="POST" class="m-0">
+                  <input type="hidden" name="status" value="CONFIRMADA">
+                  <button type="submit" class="btn btn-success btn-sm w-100">CONFIRMADA</button>
+                </form>
+                <form action="/reserva/{{this.id}}/status" method="POST" class="m-0">
+                  <input type="hidden" name="status" value="CANCELADA">
+                  <button type="submit" class="btn btn-danger btn-sm w-100">CANCELADA</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+{{else}}
+  <div class="alert alert-info">Não há reservas cadastradas.</div>
+{{/if}}
+
+<h2 class="h5 mt-4">Quantidade de reservas por espaço</h2>
+<div class="table-responsive">
+  <table class="table table-bordered table-sm" style="max-width: 500px;">
+    <thead class="table-light">
+      <tr>
+        <th>Espaço</th>
+        <th>Total de reservas</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each contagemPorEspaco}}
+        <tr>
+          <td>{{this.nome}}</td>
+          <td>{{this.total}}</td>
+        </tr>
+      {{/each}}
+    </tbody>
+  </table>
+</div>
+
+<div class="mt-4">
+  <a href="/" class="btn btn-secondary">Voltar à tela principal</a>
+</div>

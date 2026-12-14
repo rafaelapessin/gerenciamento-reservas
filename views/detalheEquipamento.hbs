@@ -1,0 +1,37 @@
+<h1 class="h3 mb-4">Detalhes do Equipamento</h1>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <p class="mb-2"><strong>Nome:</strong> {{equipamento.nome}}</p>
+    <p class="mb-2"><strong>Categoria:</strong> {{equipamento.categoria}}</p>
+    <p class="mb-0"><strong>Quantidade disponível:</strong> {{equipamento.quantidade_disponivel}}</p>
+  </div>
+</div>
+
+<h2 class="h5">Detalhes</h2>
+{{#if detalhesLista.length}}
+  <table class="table table-bordered table-striped">
+    <thead class="table-light">
+      <tr>
+        <th>Detalhe</th>
+        <th>Valor</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each detalhesLista}}
+        <tr>
+          <td>{{this.chave}}</td>
+          <td>{{this.valor}}</td>
+        </tr>
+      {{/each}}
+    </tbody>
+  </table>
+{{else}}
+  <div class="alert alert-secondary">Nenhum detalhe cadastrado.</div>
+{{/if}}
+
+<div class="d-flex gap-2 mt-4">
+  <a href="/equipamento/{{equipamento._id}}/reservar" class="btn btn-success">Reservar equipamento</a>
+  <a href="/equipamento/{{equipamento._id}}/alterar" class="btn btn-warning">Alterar a quantidade disponível</a>
+  <a href="/" class="btn btn-secondary">Voltar à tela principal</a>
+</div>

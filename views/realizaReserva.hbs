@@ -1,0 +1,55 @@
+<h1 class="h3 mb-4">Realizar Reserva</h1>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <p class="mb-2"><strong>Equipamento:</strong> {{equipamento.nome}}</p>
+    <p class="mb-2"><strong>Categoria:</strong> {{equipamento.categoria}}</p>
+    <p class="mb-0"><strong>Quantidade disponível:</strong> {{equipamento.quantidade_disponivel}}</p>
+  </div>
+</div>
+
+{{#if indisponivel}}
+  <div class="alert alert-danger">Este equipamento está indisponível para reserva no momento.</div>
+{{else}}
+  <div class="card">
+    <div class="card-body">
+      <form action="/equipamento/{{equipamento._id}}/reservar" method="POST">
+        <div class="mb-3">
+          <label for="data_uso" class="form-label">Data de uso</label>
+          <input type="date" class="form-control" id="data_uso" name="data_uso" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="periodo" class="form-label">Período</label>
+          <select class="form-select" id="periodo" name="periodo" required>
+            <option value="">Selecione um período</option>
+            <option value="MANHA">MANHÃ</option>
+            <option value="TARDE">TARDE</option>
+            <option value="NOITE">NOITE</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="quantidade" class="form-label">Quantidade</label>
+          <input type="number" class="form-control" id="quantidade" name="quantidade" min="1" max="{{equipamento.quantidade_disponivel}}" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="espaco_id" class="form-label">Espaço</label>
+          <select class="form-select" id="espaco_id" name="espaco_id" required>
+            <option value="">Selecione um espaço</option>
+            {{#each espacos}}
+              <option value="{{this.id}}">{{this.nome}} ({{this.localizacao}})</option>
+            {{/each}}
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-success">Confirmar Reserva</button>
+      </form>
+    </div>
+  </div>
+{{/if}}
+
+<div class="mt-4">
+  <a href="/" class="btn btn-secondary">Voltar à tela principal</a>
+</div>

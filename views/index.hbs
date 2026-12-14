@@ -1,0 +1,41 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    {{#if termo}}
+      <h1 class="h3 mb-1">Resultado da Pesquisa</h1>
+      <p class="text-muted mb-0">Termo pesquisado: <strong>{{termo}}</strong></p>
+    {{else}}
+      <h1 class="h3 mb-1">Equipamentos</h1>
+      <p class="text-muted mb-0">Consulte os equipamentos disponíveis para reserva.</p>
+    {{/if}}
+  </div>
+</div>
+
+{{#if mensagemErro}}
+  <div class="alert alert-danger">{{mensagemErro}}</div>
+{{/if}}
+
+{{#if equipamentos.length}}
+  <div class="row">
+    {{#each equipamentos}}
+      <div class="col-md-4 mb-4">
+        <div class="card h-100">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">{{this.nome}}</h5>
+            <p class="card-text mb-1"><strong>Categoria:</strong> {{this.categoria}}</p>
+            <p class="card-text mb-3"><strong>Quantidade disponível:</strong> {{this.quantidade_disponivel}}</p>
+            <div class="mt-auto d-flex gap-2">
+              <a href="/equipamento/{{this._id}}" class="btn btn-primary btn-sm">Consultar Detalhes</a>
+              <a href="/equipamento/{{this._id}}/reservar" class="btn btn-success btn-sm">Realizar Reserva</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    {{/each}}
+  </div>
+{{else}}
+  {{#if termo}}
+    <div class="alert alert-warning">Nenhum equipamento encontrado para a pesquisa "{{termo}}".</div>
+  {{else}}
+    <div class="alert alert-info">Não há equipamentos cadastrados.</div>
+  {{/if}}
+{{/if}}
