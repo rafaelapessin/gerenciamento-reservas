@@ -1,4 +1,4 @@
-# Gerenciamento de Reservas
+# Rafaela Amorim Pessin
 
 ## 1. Nome da aplicação
 Gerenciamento de Reservas de Equipamentos
@@ -132,15 +132,6 @@ http://localhost:3000
 ## 11. Instruções para executar os testes
 Não há suíte automatizada de testes configurada (não exigida nos materiais). A validação pode ser feita manualmente:
 
-```bash
-# Verificação de sintaxe dos arquivos JavaScript
-for f in app.js bin/www model/*.js controller/*.js routes/*.js; do node -c "$f"; done
-
-# Execução da aplicação
-npm start
-```
-
-Teste manual recomendado:
 - Acessar `/` e confirmar a tela principal.
 - Executar `/povoamento` e confirmar redirecionamento para `/`.
 - Pesquisar por um nome de equipamento (ex.: `Projetor`).
